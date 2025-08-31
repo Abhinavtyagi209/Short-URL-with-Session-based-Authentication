@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page</title>
+</head>
+<body>
+  <h1>URL Shortener</h1>
+
+  <div>
+    <form method="POST" action="/url">
+      <label for="urlInput">Enter the URL:</label>
+      <input type="text" id="urlInput" name="redirectURL" placeholder="Enter the URL" required>
+      <button type="submit">SUBMIT</button>
+    </form>
+  </div>
+
+  <h2>All Shortened URLs:</h2>
+  <ul>
+    <% user.forEach(element => { %>
+      <li>
+        <a href="/<%= element.short_id %>" target="_blank">
+          <%= element.short_id %>
+        </a> → <%= element.redirectURL %>
+      </li>9
+    <% }) %>
+  </ul>
+</body>
+</html>
